@@ -34,7 +34,7 @@ class PainelController extends Controller
             });
 
         return Inertia::render('painel', [
-            'eu' => ['id' => $u->id, 'role' => $u->role, 'foto' => $u->photo ? '/storage/'.$u->photo : null],
+            'eu' => ['id' => $u->id, 'role' => $u->role, 'foto' => str_starts_with((string) $u->photo, 'https://') ? $u->photo : null],
             'contactos' => DB::table('contacts')->where('user_id', $u->id)->get(['type', 'value']),
             'users' => $adm ? DB::table('users')->get(['id', 'name', 'email', 'role', 'active']) : [],
             'funds' => DB::table('funds')->get(['id', 'name']),
@@ -149,8 +149,8 @@ class PainelController extends Controller
                         ['amount' => $d['amount'], 'paid_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
                     break;
                 case 'perfil':
-                    $d = $r->validate(['photo' => 'nullable|image|max:2048', 'type' => 'nullable|required_with:value', 'value' => 'nullable']);
-                    if ($r->hasFile('photo')) DB::table('users')->where('id', $u->id)->update(['photo' => $r->file('photo')->store('fotos', 'public')]);
+                    $d = $r->validate(['photo_url' => 'required|url:https|max:500']);
+                    DB::table('users')->where('id', $u->id)->update(['photo' => $d['photo_url']]);
                     if (!empty($d['value'])) $add('contacts', ['user_id' => $u->id, 'type' => $d['type'], 'value' => $d['value']]);
                     break;
                 default:

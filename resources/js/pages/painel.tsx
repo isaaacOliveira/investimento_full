@@ -177,7 +177,7 @@ export default function Painel(p: any) {
                 <div className="absolute top-32 -left-24 h-40 w-[28rem] rotate-12 rounded-[50%] bg-blue-400/30 blur-2xl" />
                 <div className={`relative mx-auto max-w-md p-5 ${tela === 'inicio' ? 'pb-24' : 'pb-6'}`}>
                     <header className="flex items-center gap-3">
-                        {p.eu.foto ? <img src={p.eu.foto} alt="" className="size-12 rounded-xl object-cover" /> : <div className="flex size-12 items-center justify-center rounded-xl bg-white/20 font-bold">{nome.slice(0, 2).toUpperCase()}</div>}
+                        {p.eu.foto ? <img src={p.eu.foto} referrerPolicy="no-referrer" alt="" className="size-12 rounded-xl object-cover" /> : <div className="flex size-12 items-center justify-center rounded-xl bg-white/20 font-bold">{nome.slice(0, 2).toUpperCase()}</div>}
                         <p className="flex-1 text-lg">Olá <b className="uppercase">{nome}</b></p>
                         <span className="text-3xl font-black tracking-tighter text-sky-300">IF</span>
                     </header>
@@ -271,7 +271,7 @@ export default function Painel(p: any) {
                 )} />}
                 {tela === 'perfil' && (
                     <>
-                        <F accao="perfil" label="Guardar" fields={[['photo', 'Foto', 'file']]} />
+                        <F accao="perfil" label="Guardar" fields={[['photo_url', 'Link da foto (https://...)', 'url']]} />
                         <EditarNome user={page.auth.user} />
                         <AlterarSenha />
                     </>
