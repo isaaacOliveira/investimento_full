@@ -115,7 +115,7 @@ function AlterarSenha() {
                     <InputError message={errors[campo]} />
                 </label>
             ))}
-            <button className={btn} disabled={processing}>Guardar senha</button>
+            <button className={btn} disabled={processing}>Guardar Senha</button>
             {recentlySuccessful && <p className="text-sm text-green-600">Senha alterada.</p>}
         </form>
     );
