@@ -107,7 +107,7 @@ function AlterarSenha() {
     ] as const;
     return (
         <form onSubmit={guardar} className="grid gap-3 rounded-3xl border bg-white p-4 shadow-sm">
-            <h2 className="font-semibold">Alterar senha</h2>
+            <h2 className="font-semibold">Alterar Senha</h2>
             {campos.map(([campo, texto, auto]) => (
                 <label key={campo} className="grid gap-1 text-sm">
                     {texto}
