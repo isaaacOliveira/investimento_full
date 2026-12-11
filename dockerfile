@@ -55,4 +55,4 @@ ENV LOG_CHANNEL=stderr
 RUN  addgroup -g 1000 segredos && addgroup www-data segredos
 EXPOSE 80
 
-CMD ["sh", "-c", "ls -l/ect/secrets/; echo CA=$MYSQL_ATTR_SSL_CA; head -n 1 CA=$MYSQL_ATTR_SSL_CA; php artisan config:cahe && php artisan migrate --force && php-fpm -D && nginx -g 'daemon off;'"]
+CMD ["sh", "-c", "ls -l/ect/secrets/; echo CA=$MYSQL_ATTR_SSL_CA; head -n 1 $MYSQL_ATTR_SSL_CA; php artisan config:cache && php artisan migrate --force && php-fpm -D && nginx -g 'daemon off;'"]
