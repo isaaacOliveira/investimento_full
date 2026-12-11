@@ -52,7 +52,7 @@ RUN chown -R www-data:www-data storage bootstrap/cache
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 ENV LOG_CHANNEL=stderr
-RUN  [addgroup -g 1000 render && addgroup www-data render]
+RUN  addgroup -g 1000 render && addgroup www-data render
 EXPOSE 80
 
 CMD ["sh", "-c", "ls -l/ect/secrets/; echo CA=$MYSQL_ATTR_SSL_CA; head -n 1 CA=$MYSQL_ATTR_SSL_CA; php artisan config:cahe && php artisan migrate --force && php-fpm -D && nginx -g 'daemon off;'"]
