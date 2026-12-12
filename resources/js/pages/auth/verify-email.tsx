@@ -1,41 +1,29 @@
-// Components
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
+import AuthShell, { Aviso, botao } from '@/components/auth-shell';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
-import AuthLayout from '@/layouts/auth-layout';
 
 export default function VerifyEmail({ status }: { status?: string }) {
     const { post, processing } = useForm({});
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-
         post(route('verification.send'));
     };
 
     return (
-        <AuthLayout title="Verify email" description="Please verify your email address by clicking on the link we just emailed to you.">
-            <Head title="Email verification" />
-
-            {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address you provided during registration.
-                </div>
-            )}
-
-            <form onSubmit={submit} className="space-y-6 text-center">
-                <Button disabled={processing} variant="secondary">
-                    {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                    Resend verification email
-                </Button>
-
-                <TextLink href={route('logout')} method="post" className="mx-auto block text-sm">
-                    Log out
-                </TextLink>
-            </form>
-        </AuthLayout>
+        <>
+            <Head title="Verificar email" />
+            <AuthShell titulo="Verificar email" descricao="Clique no link que enviámos para o seu email para confirmar o endereço.">
+                <Aviso msg={status === 'verification-link-sent' ? 'Enviámos um novo link de verificação para o seu email.' : undefined} />
+                <form onSubmit={submit} className="space-y-5 text-center">
+                    <button disabled={processing} className={botao}>
+                        {processing ? 'A enviar…' : 'Reenviar email de verificação'}
+                    </button>
+                    <Link href={route('logout')} method="post" as="button" className="mx-auto block text-sm text-emerald-300 underline">
+                        Terminar sessão
+                    </Link>
+                </form>
+            </AuthShell>
+        </>
     );
 }
